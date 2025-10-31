@@ -1,0 +1,188 @@
+{% extends "./base.html" %} 
+{% block content %}
+
+<main class="px-4 md:px-10 lg:px-40 flex flex-1 justify-center py-8 bg-gray-50">
+  <div class="layout-content-container flex flex-col max-w-[960px] flex-1 gap-8">
+    <div class="bg-white rounded-lg shadow-sm p-6 @container">
+      <div class="flex w-full flex-col gap-6 @[520px]:flex-row @[520px]:justify-between @[520px]:items-center">
+        <div class="flex items-center gap-6">
+          <div
+            class="bg-center bg-no-repeat aspect-square bg-cover rounded-full h-24 w-24 md:h-32 md:w-32"
+            style="background-image: url('C:\Users\Lenovo\Pictures\465737766_1299689251204662_35672.jpg');">
+          </div>
+          <div class="flex flex-col justify-center">
+            <div id="profile-view">
+              <h1 class="text-gray-900 text-2xl md:text-3xl font-bold leading-tight tracking-tight" id="display-username">
+                Sujal Maharjan
+              </h1>
+              <p class="text-gray-500 text-base font-normal leading-normal mt-1">
+                Joined in 2025
+              </p>
+            </div>
+            <form id="profile-edit-form" class="hidden flex flex-col gap-2" method="post">
+              {% csrf_token %}
+              <input type="text" name="username" id="edit-username" class="border rounded px-2 py-1" value="Sujal Maharjan" required>
+              <input type="email" name="email" id="edit-email" class="border rounded px-2 py-1" value="suzalhere09@email.com" required>
+              <input type="text" name="phone" id="edit-phone" class="border rounded px-2 py-1" value="+977-9745967517" required>
+              <div class="flex gap-2 mt-2">
+                <button type="submit" class="bg-blue-600 text-white px-4 py-1 rounded hover:bg-blue-700">Save</button>
+                <button type="button" onclick="toggleEdit(false)" class="bg-gray-200 px-4 py-1 rounded hover:bg-gray-300">Cancel</button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <button
+          id="edit-btn"
+          class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-md h-10 px-5 bg-gray-100 text-gray-800 text-sm font-bold leading-normal tracking-wide hover:bg-gray-200 transition-colors w-full @[480px]:w-auto"
+          onclick="toggleEdit(true)"
+        >
+          <span class="truncate">Edit Profile</span>
+        </button>
+      </div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm">
+      <div class="pb-3 border-b border-gray-200">
+        <div class="flex px-6 gap-8">
+          <a
+            class="flex flex-col items-center justify-center border-b-[3px] border-b-[var(--primary-color)] text-[var(--primary-color)] pb-[13px] pt-4"
+            href="#"
+          >
+            <p class="text-sm font-bold leading-normal">About</p>
+          </a>
+          <a
+            class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 transition-colors pb-[13px] pt-4"
+            href="#"
+          >
+            <p class="text-sm font-bold leading-normal">Reviews</p>
+          </a>
+          <a
+            class="flex flex-col items-center justify-center border-b-[3px] border-b-transparent text-gray-500 hover:text-gray-800 hover:border-gray-300 transition-colors pb-[13px] pt-4"
+            href="#"
+          >
+            <p class="text-sm font-bold leading-normal">Listings</p>
+          </a>
+        </div>
+      </div>
+      <div class="p-6">
+        <h2
+          class="text-gray-900 text-xl font-bold leading-tight tracking-tight mb-6"
+        >
+          About
+        </h2>
+        <div class="grid grid-cols-1 md:grid-cols-[25%_1fr] gap-x-6 gap-y-5">
+          <p class="text-gray-500 text-sm font-normal leading-normal">Email</p>
+          <p class="text-gray-800 text-sm font-normal leading-normal" id="display-email">
+            suzalhere09@email.com
+          </p>
+          <div class="col-span-1 md:col-span-2 border-t border-gray-200"></div>
+          <p class="text-gray-500 text-sm font-normal leading-normal">Phone</p>
+          <p class="text-gray-800 text-sm font-normal leading-normal" id="display-phone">
+            +977-9745967517
+          </p>
+          <div class="col-span-1 md:col-span-2 border-t border-gray-200"></div>
+          <p class="text-gray-500 text-sm font-normal leading-normal">
+            Location
+          </p>
+          <p class="text-gray-800 text-sm font-normal leading-normal">
+            Manamaiju, Tarakeshwor
+          </p>
+          <div class="col-span-1 md:col-span-2 border-t border-gray-200"></div>
+          <p class="text-gray-500 text-sm font-normal leading-normal">
+            Languages
+          </p>
+          <p class="text-gray-800 text-sm font-normal leading-normal">
+            Nepali, English, Newari
+          </p>
+        </div>
+        <h2
+          class="text-gray-900 text-xl font-bold leading-tight tracking-tight mt-10 mb-4"
+        >
+          Verified Info
+        </h2>
+        <div class="space-y-3">
+          <label class="flex items-center gap-x-3">
+            <input
+              checked=""
+              class="h-5 w-5 rounded-md border-gray-300 text-[var(--primary-color)] focus:ring-[var(--primary-color)]"
+              disabled=""
+              type="checkbox"
+            />
+            <p class="text-gray-800 text-base font-normal leading-normal">
+              Identity
+            </p>
+          </label>
+          <label class="flex items-center gap-x-3">
+            <input
+              checked=""
+              class="h-5 w-5 rounded-md border-gray-300 text-[var(--primary-color)] focus:ring-[var(--primary-color)]"
+              disabled=""
+              type="checkbox"
+            />
+            <p class="text-gray-800 text-base font-normal leading-normal">
+              Email address
+            </p>
+          </label>
+          <label class="flex items-center gap-x-3">
+            <input
+              checked=""
+              class="h-5 w-5 rounded-md border-gray-300 text-[var(--primary-color)] focus:ring-[var(--primary-color)]"
+              disabled=""
+              type="checkbox"
+            />
+            <p class="text-gray-800 text-base font-normal leading-normal">
+              Phone number
+            </p>
+          </label>
+        </div>
+      </div>
+    </div>
+    <div class="bg-white rounded-lg shadow-sm p-6 text-center">
+      <h2
+        class="text-gray-900 text-xl font-bold leading-tight tracking-tight mb-4"
+      >
+        Listings
+      </h2>
+      <div class="flex flex-col items-center gap-6">
+        <div
+          class="bg-center bg-no-repeat aspect-video bg-cover rounded-lg w-full max-w-sm"
+          style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDk7Yd7Am3boi0r4fLlNbW49FuRWO0hkT3DGIt4dYMcqLw6N-eytevzZkUQlInwrZNcKv0G5xblvBjLBHGYkrM73karOTCnkeekGsArEvb5JDbgyLUwUSwLtcmuZkBlXOMIvD3WgmkbdrYAownNz2MDXkiKg5DqJpwzgc4Qjb1maVjznvcYGvik92Tq8x69sVKiEhTNVBZYb0tugTA2DIHmIuPhdDQ01_5U7-bPrRz15Q1CkMlkKL-uyMV-d0gGavdgeXGsY08raPk');">
+        </div>
+        <div class="flex max-w-md flex-col items-center gap-2">
+          <p class="text-gray-800 text-lg font-bold leading-tight">
+            No listings yet
+          </p>
+          <p class="text-gray-600 text-sm font-normal leading-normal">
+            Start hosting and earn money by sharing your space.
+          </p>
+        </div>
+        <a href="{% url 'add-room' %}"
+          class="flex min-w-[84px] max-w-md cursor-pointer items-center justify-center overflow-hidden rounded-md h-10 px-5 bg-[var(--primary-color)] text-white text-sm font-bold leading-normal tracking-wide hover:bg-blue-700 transition-colors"
+        >
+          <span class="truncate">Create a Listing</span>
+      </a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  function toggleEdit(editMode) {
+    document.getElementById('profile-view').style.display = editMode ? 'none' : '';
+    document.getElementById('profile-edit-form').style.display = editMode ? '' : 'none';
+    document.getElementById('edit-btn').style.display = editMode ? 'none' : '';
+  }
+
+  window.toggleEdit = toggleEdit; // Make it accessible from HTML onclick
+
+  document.getElementById('profile-edit-form').onsubmit = function(e) {
+    e.preventDefault();
+    document.getElementById('display-username').innerText = document.getElementById('edit-username').value;
+    document.getElementById('display-email').innerText = document.getElementById('edit-email').value;
+    document.getElementById('display-phone').innerText = document.getElementById('edit-phone').value;
+    toggleEdit(false);
+  };
+});
+</script>
+
+{% endblock %}

@@ -1,0 +1,80 @@
+{% extends "./base.html" %}
+
+{% block content %}
+
+<section class="max-w-3xl mx-auto py-12 px-6">
+  <h2 class="text-3xl font-bold mb-6 text-center text-blue-600">Add a Room</h2>
+
+  <form method="POST" enctype="multipart/form-data"  class="bg-white shadow rounded-xl p-6 space-y-4">
+    {% csrf_token %}
+
+    <div>
+      <label class="block text-gray-700 font-semibold">Room Title</label>
+      <input type="text" name="roomTitle" placeholder="e.g. Spacious Apartment in Kathmandu" 
+             class="w-full border rounded-lg p-3 focus:ring focus:ring-blue-300" required />
+    </div>
+
+    <!-- map to be added -->
+    <div>
+      <label class="block text-gray-700 font-semibold">Location</label>
+      <input type="text" name="location" placeholder="City / Area" 
+             class="w-full border rounded-lg p-3 focus:ring focus:ring-blue-300" required />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-semibold">Price (Rs.)</label>
+      <input type="number" name="price" placeholder="e.g. 8000" 
+             class="w-full border rounded-lg p-3 focus:ring focus:ring-blue-300" required />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-semibold mb-2">Features</label>
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-2">
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" name="features" value="Water" multiple accept="text" class="w-4 h-4 text-blue-600" />
+          <span>Water</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" name="features" value="Parking Space" class="w-4 h-4 text-blue-600" />
+          <span>Parking Space</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" name="features" value="Electricity" class="w-4 h-4 text-blue-600" />
+          <span>Electricity</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" name="features" value="Wi-Fi" class="w-4 h-4 text-blue-600" />
+          <span>Wi-Fi</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" name="features" value="Furnished" class="w-4 h-4 text-blue-600" />
+          <span>Furnished</span>
+        </label>
+        <label class="flex items-center space-x-2">
+          <input type="checkbox" name="features" value="24/7 Security" class="w-4 h-4 text-blue-600" />
+          <span>24/7 Security</span>
+        </label>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-semibold">Upload Images</label>
+      <input type="file" multiple accept="image/*" name="images" class="w-full border rounded-lg p-3 focus:ring focus:ring-blue-300" required />
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-semibold">Description</label>
+      <textarea name="description" rows="4" placeholder="Describe the room..." 
+                class="w-full border rounded-lg p-3 focus:ring focus:ring-blue-300" required></textarea>
+    </div>
+
+    <div class="text-center">
+      <button type="submit" 
+              class="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition">
+        Submit Room
+      </button>
+    </div>
+  </form>
+</section>
+
+{% endblock %}

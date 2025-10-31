@@ -1,0 +1,36 @@
+{% extends "./base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative bg-gradient-to-br from-black via-gray-900 to-gray-800 text-white py-16 px-4 mb-10">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="text-4xl font-extrabold mb-4 text-[#ea2a33] drop-shadow">About <span class="text-white">Basera</span></h2>
+    <p class="mb-6 text-lg text-gray-200">
+      Basera is a simple and secure platform to connect tenants and landlords across Nepal. Our goal is to make finding and renting rooms easy, transparent, and trustworthy for everyone.
+    </p>
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=800&q=80" alt="Basera Hero" class="mx-auto rounded-2xl shadow-lg w-full max-w-md opacity-90 mt-6">
+  </div>
+</section>
+
+<!-- Features Section -->
+<section class="max-w-5xl mx-auto py-10 px-4">
+  <h3 class="text-2xl font-bold text-center mb-8 text-black">Our Features</h3>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+      <img src="https://images.unsplash.com/photo-1464983953574-0892a716854b?auto=format&fit=crop&w=400&q=80" alt="Easy Search" class="mx-auto mb-4 rounded-lg h-36 object-cover">
+      <h4 class="text-lg font-semibold mb-2 text-[#ea2a33]">Easy Search</h4>
+      <p class="text-gray-700">Browse hundreds of rooms and apartments with advanced filters and real photos.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+      <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?auto=format&fit=crop&w=400&q=80" alt="Secure & Trusted" class="mx-auto mb-4 rounded-lg h-36 object-cover">
+      <h4 class="text-lg font-semibold mb-2 text-[#ea2a33]">Secure & Trusted</h4>
+      <p class="text-gray-700">Verified listings and secure communication between tenants and landlords.</p>
+    </div>
+    <div class="bg-white rounded-xl shadow-lg p-6 text-center">
+      <img src="https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=400&q=80" alt="For Nepal" class="mx-auto mb-4 rounded-lg h-36 object-cover">
+      <h4 class="text-lg font-semibold mb-2 text-[#ea2a33]">For Nepal</h4>
+      <p class="text-gray-700">Built for the Nepali community, making renting simple and transparent for all.</p>
+    </div>
+  </div>
+
+  {% endblock %}

@@ -1,0 +1,74 @@
+{% extends "./base.html" %}
+
+{% block content %}
+
+<!-- Contact Section with Image Background and Glass Effect -->
+<div class="relative flex size-full min-h-screen flex-col bg-white group/design-root overflow-x-hidden">
+<div class="layout-container flex h-full grow flex-col">
+<main class="flex-1 bg-[var(--background-light)] py-16 px-8">
+<div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-start">
+<div class="space-y-8">
+<div class="space-y-4">
+<h1 class="text-[var(--text-primary)] text-4xl font-bold leading-tight tracking-tight">Contact Us</h1>
+<p class="text-[var(--text-secondary)] text-lg font-normal leading-relaxed">We're here to help! Reach out to us with any questions or concerns, and our team will get back to you as soon as possible.</p>
+</div>
+<form class="space-y-6">
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div>
+<label class="block text-base font-medium text-[var(--text-primary)] pb-2" for="name">Your Name</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] border border-[var(--border-color)] bg-white h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal transition-shadow" id="name" placeholder="Enter your name" type="text"/>
+</div>
+<div>
+<label class="block text-base font-medium text-[var(--text-primary)] pb-2" for="email">Your Email</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] border border-[var(--border-color)] bg-white h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal transition-shadow" id="email" placeholder="Enter your email" type="email"/>
+</div>
+</div>
+<div>
+<label class="block text-base font-medium text-[var(--text-primary)] pb-2" for="subject">Subject</label>
+<input class="form-input flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] border border-[var(--border-color)] bg-white h-12 placeholder:text-gray-400 p-3 text-base font-normal leading-normal transition-shadow" id="subject" placeholder="Enter the subject" type="text"/>
+</div>
+<div>
+<label class="block text-base font-medium text-[var(--text-primary)] pb-2" for="message">Message</label>
+<textarea class="form-textarea flex w-full min-w-0 flex-1 resize-none overflow-hidden rounded-lg text-[var(--text-primary)] focus:outline-none focus:ring-2 focus:ring-[var(--primary-color)] border border-[var(--border-color)] bg-white placeholder:text-gray-400 p-3 text-base font-normal leading-normal transition-shadow" id="message" placeholder="Enter your message" rows="5"></textarea>
+</div>
+<div>
+<button class="flex min-w-[84px] max-w-[480px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-[var(--primary-color)] text-white text-base font-bold leading-normal tracking-wide hover:bg-opacity-90 transition-colors shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[var(--primary-color)]" type="submit">
+<span class="truncate">Send Message</span>
+</button>
+</div>
+</form>
+</div>
+<div class="space-y-12">
+<div class="bg-white rounded-lg p-8 shadow-sm border border-[var(--border-color)]">
+<h2 class="text-[var(--text-primary)] text-2xl font-bold leading-tight tracking-tight mb-6">Contact Information</h2>
+<div class="space-y-4">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-[var(--primary-color)]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+</div>
+<div>
+<p class="text-[var(--text-secondary)] text-sm">Phone</p>
+<a class="text-[var(--text-primary)] text-base font-medium hover:text-[var(--primary-color)] transition-colors" href="tel:+15551234567">+977-9745967517</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-red-100 rounded-full flex items-center justify-center text-[var(--primary-color)]">
+<svg fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+</div>
+<div>
+<p class="text-[var(--text-secondary)] text-sm">Email</p>
+<a class="text-[var(--text-primary)] text-base font-medium hover:text-[var(--primary-color)] transition-colors" href="mailto:support@basera.com">support@basera.com</a>
+</div>
+</div>
+</div>
+</div>
+<div class="w-full aspect-w-16 aspect-h-9 rounded-lg overflow-hidden shadow-sm border border-[var(--border-color)]">
+<div class="w-full h-full bg-center bg-no-repeat bg-cover" style='background-image: url("https://lh3.googleusercontent.com/aida-public/AB6AXuBHVEvQLaCLPrVTwL4HmeUOUVIGyyqyqIXG714-0iiwPQD1LiigSt9D3Ei9TRSZeEaUa34GJXuBNnIhhaKQBBAGzSYbTpI-Ruu5mX1l2WcJr6TDE8VYyCsiZCpRdWZ8xv-C6vAs_bf1unprL1pGzBhMwfldoiITKY6b0L9UkeuhaLD7z2wvxgkp7a4NT_bz_18cp2EU9fe_bPuUqQL7jcm4gFrrrR56aDu8EUjtWsdHwdMGLqtJTU0DHMImuXjATZ2vY0yFcvskDes");'></div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</div>
+
+{% endblock %}
